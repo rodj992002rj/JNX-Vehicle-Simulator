@@ -1,39 +1,41 @@
 #include <iostream>
-#include "Headers/Vehicle.h"
+#include "Headers/VehicleGarage.h"
 
 int main()
 {
-	std::cout << "================================\n";
-	std::cout << "        JNX INTERACTIVE\n";
-	std::cout << "     JNX VEHICLE SIMULATOR\n";
-	std::cout << "    Experience the Next Level\n";
-	std::cout << "================================\n";
+    std::cout << "================================\n";
+    std::cout << "        JNX INTERACTIVE\n";
+    std::cout << "     JNX VEHICLE SIMULATOR\n";
+    std::cout << "    Experience the Next Level\n";
+    std::cout << "================================\n";
 
-	// Create a vehicle object
-	Vehicle truck("Chevrolet", "Silverado", 2021, 120.0);
+    // Create the vehicle garage
+    VehicleGarage garage;
 
-	// Display initial vehicle information
-	truck.DisplayInfo();
+    // Display preset vehicles
+    garage.DisplayVehicles();
 
-	// Test acceleration
-	truck.Accelerate(30.0);
-	std::cout << "\nAfter acceleration: "
-		<< truck.GetCurrentSpeed() << " MPH\n";
+    // Add a custom vehicle
+    garage.AddCustomVehicle();
 
-	// Test braking
-	truck.Brake(10.0);
-	std::cout << "After braking: "
-		<< truck.GetCurrentSpeed() << " MPH\n";
+    // Select a vehicle
+    Vehicle* selectedVehicle = garage.SelectVehicle();
 
-	// Test braking below zero
-	truck.Brake(50.0);
-	std::cout << "After hard braking: "
-		<< truck.GetCurrentSpeed() << " MPH\n";
+    // Verify that a vehicle was selected
+    if (selectedVehicle != nullptr)
+    {
+        selectedVehicle->DisplayInfo();
 
-	// Test maximum speed limit
-	truck.Accelerate(200.0);
-	std::cout << "Maximum speed test: "
-		<< truck.GetCurrentSpeed() << " MPH\n";
+        selectedVehicle->Accelerate(30.0);
 
-	return 0;
+        std::cout << "\nCurrent speed: "
+            << selectedVehicle->GetCurrentSpeed()
+            << " MPH\n";
+    }
+    else
+    {
+        std::cout << "\nNo vehicle selected.\n";
+    }
+
+    return 0;
 }
