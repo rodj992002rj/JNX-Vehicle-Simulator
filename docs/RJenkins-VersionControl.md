@@ -34,6 +34,7 @@ List the correct Terminal commands to do the actions listed below. Replace **CMD
 - `cd ..`: Go up one folder level
 - `cd ../..`: Go up two folder levels
 - `cd ~/Desktop`: Change directory to my desktop
+
 **2. Using Terminal...**
 
 **Folder Drop:** Try typing "cd" followed by a space, and then drag a folder into terminal and press return. Test this out and describe your results below.
