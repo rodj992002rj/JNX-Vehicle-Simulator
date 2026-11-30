@@ -102,19 +102,20 @@ Most repositories contain a .gitignore file.
 
 Replace the example references below with your own links and recommended resources. It is acceptable to provide multiple links for a single topic and to use material provided to you in this class. You are encouraged to link to your own independent research as well.
 
-[ Research Summary: What resource(s) did you find most helpful this past week and why? ]
+The most helpful resources this week were the official Git documentation, GitHub documentation, and the Bash reference manual. These resources helped me understand terminal commands, the different types of version control, and how to manage a GitHub repository. Practicing these commands with my JNX Vehicle Simulator project also helped me better understand staging, committing, and pushing changes through Git Bash.
 
 **Terminal Commands**  
-[Site Address](https://www.someaddress.com/full/url/)
+  
+[GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
 
 **Three Types of Version Control**  
-[Site Address](https://www.someaddress.com/full/url/)
+[Pro Git - About Version Control](https://git-scm.com/book/en/v1/Getting-Started)
 
 **Git Commands**  
-[Site Address](https://www.someaddress.com/full/url/)
+[Git User Manual](https://git-scm.com/docs/user-manual.html)
 
 **Connecting to GitHub using Terminal**  
-[Site Address](https://www.someaddress.com/full/url/)
+[GitHub - About Remote Repositories](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)
 
 **Using .gitignore and Why it's Important**  
-[Site Address](https://www.someaddress.com/full/url/)
+[Git - gitignore Documentation](https://git-scm.com/docs/gitignore)
