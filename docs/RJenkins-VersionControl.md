@@ -46,20 +46,23 @@ Version control, also known as revision control, records changes to a file or se
 
 **1. There are three types of version control.**
 
-[ Name & describe the three types of version control here.]
+1. **Local Version Control (LVCS):** Stores file changes and previous versions on a developer's local computer. It allows the developer to recover earlier versions but does not easily support collaboration.
+
+2. **Centralized Version Control (CVCS):** Uses a central server to store files and track changes. Multiple developers can access the same repository and collaborate. An example is Subversion (SVN).
+
+3. **Distributed Version Control (DVCS):** Allows each developer to have a local copy of the repository and its version history. Developers can work locally and share their changes with a remote repository. Git is an example of distributed version control.
 
 **2. Using Terminal, there are also essential Git commands to know.**
 
 List the correct Git commands to do the actions listed below in Terminal. Replace CMD with the correct command and keep or enhance the brief description.
-
-- [ CMD ]: Clone a repository
-- [ CMD ]: Set-up a global user name
-- [ CMD ]: Set-up a global email address (to match my GitHub account email)
-- [ CMD ]: Shows the current state of your directory and staging area
-- [ CMD ]: Add modified files to the next commit
-- [ CMD ]: Make a commit with a new message
-- [ CMD ]: Show my commit history
-- [ CMD ]: Show Git's help screen
+- `git clone <repository-url>`: Clone a repository
+- `git config --global user.name "Your Name"`: Set up a global username
+- `git config --global user.email "your-email@example.com"`: Set up a global email address
+- `git status`: Show the current state of the working directory and staging area
+- `git add .`: Stage modified and new files for the next commit
+- `git commit -m "Commit message"`: Create a commit with a descriptive message
+- `git log`: Show the commit history
+- `git help`: Display Git's help screen
 
 **3. Connecting to GitHub using Terminal.**
 HTTPS is the the correct way to connect to GitHub in this course. Describe how you connect to GitHub from Terminal using this protocol. What steps do you take?
