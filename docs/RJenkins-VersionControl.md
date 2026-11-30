@@ -108,8 +108,7 @@ The most helpful resources this week were the official Git documentation, GitHub
   
 [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
 
-**Three Types of Version Control**  
-[Pro Git - About Version Control](https://git-scm.com/book/en/v1/Getting-Started)
+[Pro Git - About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
 
 **Git Commands**  
 [Git User Manual](https://git-scm.com/docs/user-manual.html)
