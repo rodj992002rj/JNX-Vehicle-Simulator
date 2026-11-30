@@ -140,10 +140,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="JNXVehicleSimulator.cpp" />
+    <ClCompile Include="Source\DrivingSession.cpp" />
     <ClCompile Include="Source\Vehicle.cpp" />
     <ClCompile Include="Source\VehicleGarage.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Headers\DrivingSession.h" />
     <ClInclude Include="Headers\Vehicle.h" />
     <ClInclude Include="Headers\VehicleGarage.h" />
   </ItemGroup>

@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Headers/VehicleGarage.h"
+#include "Headers/DrivingSession.h"
 
 int main()
 {
@@ -12,25 +13,15 @@ int main()
     // Create the vehicle garage
     VehicleGarage garage;
 
-    // Display preset vehicles
-    garage.DisplayVehicles();
-
-    // Add a custom vehicle
-    garage.AddCustomVehicle();
-
     // Select a vehicle
     Vehicle* selectedVehicle = garage.SelectVehicle();
 
-    // Verify that a vehicle was selected
+    // Start a driving session
     if (selectedVehicle != nullptr)
     {
-        selectedVehicle->DisplayInfo();
+        DrivingSession session(*selectedVehicle);
 
-        selectedVehicle->Accelerate(30.0);
-
-        std::cout << "\nCurrent speed: "
-            << selectedVehicle->GetCurrentSpeed()
-            << " MPH\n";
+        session.Start();
     }
     else
     {
