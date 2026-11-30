@@ -1,20 +1,39 @@
-// JNXVehicleSimulator.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include "Headers/Vehicle.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	std::cout << "================================\n";
+	std::cout << "        JNX INTERACTIVE\n";
+	std::cout << "     JNX VEHICLE SIMULATOR\n";
+	std::cout << "    Experience the Next Level\n";
+	std::cout << "================================\n";
+
+	// Create a vehicle object
+	Vehicle truck("Chevrolet", "Silverado", 2021, 120.0);
+
+	// Display initial vehicle information
+	truck.DisplayInfo();
+
+	// Test acceleration
+	truck.Accelerate(30.0);
+	std::cout << "\nAfter acceleration: "
+		<< truck.GetCurrentSpeed() << " MPH\n";
+
+	// Test braking
+	truck.Brake(10.0);
+	std::cout << "After braking: "
+		<< truck.GetCurrentSpeed() << " MPH\n";
+
+	// Test braking below zero
+	truck.Brake(50.0);
+	std::cout << "After hard braking: "
+		<< truck.GetCurrentSpeed() << " MPH\n";
+
+	// Test maximum speed limit
+	truck.Accelerate(200.0);
+	std::cout << "Maximum speed test: "
+		<< truck.GetCurrentSpeed() << " MPH\n";
+
+	return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
