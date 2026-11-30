@@ -67,22 +67,34 @@ List the correct Git commands to do the actions listed below in Terminal. Replac
 **3. Connecting to GitHub using Terminal.**
 HTTPS is the the correct way to connect to GitHub in this course. Describe how you connect to GitHub from Terminal using this protocol. What steps do you take?
 
-[ Describe the steps to connect Terminal to a GitHub repo here ]
+To connect to a GitHub repository using HTTPS, I follow these steps:
+
+1. Sign in to my GitHub account and open my repository.
+2. Click the green Code button and select HTTPS.
+3. Copy the HTTPS repository URL.
+4. Open Git Bash and navigate to the folder where I want to store my project.
+5. Use the `git clone` command followed by the repository URL to create a local copy.
+6. Use the `cd` command to enter the repository.
+7. Use `git remote -v` to verify the connection to GitHub.
+8. Use `git pull` to retrieve changes and `git push` to upload my local commits.
+9. If authentication is required, use Git Credential Manager to securely sign in to GitHub.
+
+Using HTTPS allows me to securely transfer files and synchronize changes between my local repository and GitHub.
 
 **4. Using .gitignore and Why it's Important**  
 Most repositories contain a .gitignore file.
 
 - What is the purpose of this file?
   <br>
-  [Fill in answer here]
+  The `.gitignore` file tells Git which untracked files and folders should be excluded from version control. It helps keep the repository clean by preventing unnecessary files, temporary files, build outputs, and sensitive information from being accidentally committed to GitHub.
 
 - What is the "**.DS_Store**" file and why would you want to ignore it?
   <br>
-  [Fill in answer here]
+  The `.DS_Store` file is automatically created by macOS to store folder display preferences and other Finder information. It is not needed for the development or functionality of my application. Ignoring this file helps prevent unnecessary operating system files from being included in the repository.
 
 - What other file or folder would you want to add to a .gitignore file and why?
   <br>
-  [Fill in answer here]
+ I would add the `.vs/` folder to my `.gitignore` file because Visual Studio uses it to store local settings, cache files, and temporary development information. These files are not necessary for other developers to build my C++ project. I would also ignore generated build output folders such as `x64/`, `Debug/`, and `Release/` to prevent unnecessary files from increasing the size of my repository.
 
 <br>
 
