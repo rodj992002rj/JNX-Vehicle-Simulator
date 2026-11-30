@@ -1,59 +1,115 @@
-# 🚀 Welcome to Project & Portfolio!
+# Project & Portfolio 1 (COS1)
 
-This repository will be used to keep track of research and development conducted in this class. Follow the instructions below to get started.
-cos
-### Getting Started
+## JNX Vehicle Simulator
 
-**1.** Review the [About](./docs/01_about/README.md) README and all of the links it provides.
+**Developer:** Roderick Jenkins  
+**Studio:** JNX Interactive  
+**Tagline:** Experience the Next Level.  
+**University:** Full Sail University  
+**Degree Program:** Simulation Engineering  
+**Programming Language:** C++  
+**Development Environment:** Visual Studio 2022
 
-**2.** Review the documentation and [Getting Started](./docs/02_getting_started/README.md) steps in this repository's docs folder.
+## About Me
 
-**3.** Attend the first Live Lecture to see a live setup demo. If you are unable to attend, make sure to watch the archive.
+Hello, my name is Roderick Jenkins. I am a Simulation
+Engineering student at Full Sail University based in Georgia.
 
-### Next Steps...
+The purpose of this repository is to develop my C++
+programming, simulation engineering, and software development
+skills while practicing professional version control and
+project management.
 
-After completing the above steps, feel free to begin updating this readme where indicated below. Remember to update this document each week to receive proper credit for the weekly Milestone assignment.
+## Project Overview
 
-<br>
+JNX Vehicle Simulator is an interactive C++ console application
+designed to simulate basic vehicle behavior. Users can select
+preset vehicles, create custom vehicles, and participate in
+driving simulations while monitoring speed, elapsed time,
+and distance traveled.
 
-> ❗️ &nbsp; Now that you have read to this point, go ahead and delete this sentence and everything above it.
+## Current Features
 
-<br>
+- Interactive main menu
+- Preset vehicle selection
+- Custom vehicle creation
+- Vehicle information display
+- Acceleration, braking, and coasting
+- Simulation time and distance tracking
+- Input validation
+- Driving session summaries
 
-# Project & Portfolio 1
+## Class Structure
 
-### Student First & Last Name
+- **Vehicle:** Manages vehicle attributes and behavior.
+- **VehicleGarage:** Manages preset and custom vehicles
+  using a vector.
+- **DrivingSession:** Manages driving controls and
+  simulation calculations.
+- **Simulator:** Controls the main menu and program flow.
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+## Weekly Stand-Up
 
-<br>
+### Week 1 - Foundation and Planning
 
-## 📢 &nbsp; Weekly Stand Up
+**Overview:**
 
-Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
+This week, I focused on planning my C++ vehicle simulator,
+setting up my GitHub repository, creating my main and
+development branches, and organizing my development tasks
+using GitHub Issues and my Project board. I also implemented
+the core structure of my vehicle simulator using four
+interacting C++ classes.
 
-⚙️ Overview - What I worked on this past week
-<br>
-🌵 Challenges - What problems did I have & how I'm addressing them
-<br>
-🏆 Accomplishments - What is something I "leveled up" on this week
-<br>
-🔮 Next Steps - What I plan to prioritize and do next
+**Challenges:**
 
-<br>
+My biggest challenge was learning how to organize my tasks
+and break a larger project into smaller, manageable steps.
+I also experienced issues uploading my starter files and
+saving documentation in the correct repository folder.
+I resolved these issues using Visual Studio and Git Bash.
 
-### Week 1
+**Accomplishments:**
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+I successfully built and tested my C++ console application,
+completed my first pull request, and created ten GitHub
+Issues. I improved my understanding of Agile project
+management, version control, classes, vectors, pointers,
+references, and input validation.
 
-### Week 2
+I also implemented and tested vehicle selection, custom
+vehicle creation, acceleration, braking, coasting, and
+simulation time and distance calculations.
 
-My next stand up will go here...
+**Next Steps:**
 
-### Week 3
+My next priority is to expand the vehicle simulation by
+improving vehicle physics, adding more detailed vehicle
+specifications, and exploring engine RPM, transmission
+behavior, and fuel consumption. I also want to continue
+improving my C++ programming and debugging skills.
 
-Stay tuned, this stand up is coming soon...
+### Week 2 - Core Development
 
-### Week 4
+My next stand-up will go here.
 
-My final stand up...
+### Week 3 - Expansion and Refinement
+
+Stay tuned, this stand-up is coming soon.
+
+### Week 4 - File I/O and Final Submission
+
+My final stand-up will go here.
+
+## Documentation
+
+- [Version Control Documentation](docs/RJenkins-VersionControl.md)
+- [Milestone 1 Changelog](docs/changelogs/Milestone1.md)
+
+## Development Status
+
+Milestone 1 - Core foundation implemented.
+
+---
+
+**JNX Interactive | Experience the Next Level.**

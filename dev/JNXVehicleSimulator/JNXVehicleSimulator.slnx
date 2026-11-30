@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="JNXVehicleSimulator.vcxproj" />
+  <Project Path="JNXVehicleSimulator.vcxproj" Id="e0e3591b-54c3-4d78-befc-d2cab876346e" />
 </Solution>
