@@ -113,3 +113,33 @@ Milestone 1 - Core foundation implemented.
 ---
 
 **JNX Interactive | Experience the Next Level.**
+---
+
+## Week 2 - End-of-Week Stand-Up
+
+### Overview
+
+This week, I continued working on my JNX Vehicle Simulator.
+I focused on improving input validation, expanding vehicle
+performance, and making the program easier to navigate.
+
+### Challenges
+
+One of the challenges I faced was making sure the different
+classes and functions worked together properly. I encountered
+some compilation errors while updating my code and resolved
+them through debugging, reviewing my functions, and testing.
+
+### Accomplishments
+
+I improved my understanding of C++ classes, functions,
+pointers, and try/catch exception handling. I implemented
+a reusable input validation class, vehicle-specific
+acceleration and braking, and an improved driving dashboard.
+
+### Next Steps
+
+Going into Week 3, I plan to expand vehicle specifications,
+improve simulation accuracy, and continue strengthening
+my understanding of C++ programming and debugging.
+

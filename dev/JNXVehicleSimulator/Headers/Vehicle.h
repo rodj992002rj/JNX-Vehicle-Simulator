@@ -4,23 +4,31 @@
 class Vehicle
 {
 private:
-	std::string make;
-	std::string model;
-	int year;
-	double currentSpeed;
-	double maxSpeed;
+    std::string make;
+    std::string model;
+    int year;
+    double currentSpeed;
+    double maxSpeed;
+
+    // Vehicle performance attributes
+    double accelerationRate;
+    double brakingRate;
 
 public:
-	//Constructor
-	Vehicle(std::string make, std::string model,
-		int year, double maxSpeed);
+    // Constructor
+    Vehicle(std::string make, std::string model,
+        int year, double maxSpeed,
+        double accelerationRate = 10.0,
+        double brakingRate = 15.0);
 
-	// Vehicle actions
-	void Accelerate(double amount);
-	void Brake(double amount);
-	void DisplayInfo() const;
+    // Vehicle actions
+    void Accelerate(double amount);
+    void Brake(double amount);
+    void DisplayInfo() const;
 
-	// Getters
-	double GetCurrentSpeed() const;
-	std::string GetName() const;
+    // Getters
+    double GetCurrentSpeed() const;
+    double GetAccelerationRate() const;
+    double GetBrakingRate() const;
+    std::string GetName() const;
 };

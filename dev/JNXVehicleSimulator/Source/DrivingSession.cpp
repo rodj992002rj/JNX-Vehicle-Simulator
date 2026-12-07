@@ -1,4 +1,5 @@
 #include "../Headers/DrivingSession.h"
+#include "../Headers/InputValidator.h"
 #include <iostream>
 #include <iomanip>
 
@@ -25,20 +26,18 @@ void DrivingSession::UpdateDistance(double previousSpeed,
 // Accelerate the vehicle
 void DrivingSession::Accelerate()
 {
-	double previousSpeed = vehicle.GetCurrentSpeed();
+    double previousSpeed = vehicle.GetCurrentSpeed();
 
-	vehicle.Accelerate(10.0);
+    vehicle.Accelerate(vehicle.GetAccelerationRate());
 
-	UpdateDistance(previousSpeed, 5.0);
+    UpdateDistance(previousSpeed, 5.0);
 }
 
 // Apply the brakes
 void DrivingSession::Brake()
 {
 	double previousSpeed = vehicle.GetCurrentSpeed();
-
-	vehicle.Brake(15.0);
-
+	vehicle.Brake(vehicle.GetBrakingRate());
 	UpdateDistance(previousSpeed, 5.0);
 }
 
@@ -61,6 +60,13 @@ void DrivingSession::DisplayDashboard() const
 	std::cout << "================================\n";
 
 	std::cout << "Vehicle: " << vehicle.GetName() << "\n";
+    std::cout << "Acceleration: "
+        << vehicle.GetAccelerationRate()
+        << " MPH per action\n";
+
+    std::cout << "Braking: "
+        << vehicle.GetBrakingRate()
+        << " MPH per action\n";
 
 	std::cout << std::fixed << std::setprecision(1);
 	std::cout << "Speed: "
@@ -80,53 +86,52 @@ void DrivingSession::DisplayDashboard() const
 // Start the interactive driving session
 void DrivingSession::Start()
 {
-	std::string choice;
+    int choice;
 
-	while (true)
-	{
-		DisplayDashboard();
+    while (true)
+    {
+        DisplayDashboard();
 
-		std::cout << "\n1. Accelerate\n";
-		std::cout << "2. Brake\n";
-		std::cout << "3. Coast\n";
-		std::cout << "4. View Vehicle Information\n";
-		std::cout << "0. End Driving Session\n";
+        std::cout << "\n1. Accelerate (+Speed)\n";
+        std::cout << "2. Brake (-Speed)\n";
+        std::cout << "3. Coast (slow down)\n";
+        std::cout << "4. View Vehicle Information\n";
+        std::cout << "0. End Driving Session -Return to Main Menu\n";
 
-		std::cout << "\nEnter your choice: ";
+        if (!InputValidator::GetInteger(
+            "\nEnter your driving choice (0-4): ",
+            0, 4, choice))
+        {
+            break;
+        }
 
-		if (!std::getline(std::cin, choice))
-		{
-			break;
-		}
+        if (choice == 0)
+        {
+            break;
+        }
 
-		if (choice == "1")
-		{
-			Accelerate();
-		}
-		else if (choice == "2")
-		{
-			Brake();
-		}
-		else if (choice == "3")
-		{
-			Coast();
-		}
-		else if (choice == "4")
-		{
-			vehicle.DisplayInfo();
-		}
-		else if (choice == "0")
-		{
-			break;
-		}
-		else
-		{
-			std::cout << "\nInvalid selection. Try again.\n";
-		}
-	}
+        switch (choice)
+        {
+        case 1:
+            Accelerate();
+            break;
 
-	std::cout << "\n--- SESSION SUMMARY ---\n";
-	DisplayDashboard();
+        case 2:
+            Brake();
+            break;
 
-	std::cout << "\nDriving session ended.\n";
+        case 3:
+            Coast();
+            break;
+
+        case 4:
+            vehicle.DisplayInfo();
+            break;
+        }
+    }
+
+    std::cout << "\n--- SESSION SUMMARY ---\n";
+    DisplayDashboard();
+
+    std::cout << "\nDriving session ended.\n";
 }
