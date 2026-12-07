@@ -5,9 +5,14 @@
 // Constructor - Add preset vehicles
 VehicleGarage::VehicleGarage()
 {
-	vehicles.emplace_back("Chevrolet", "Silverado", 2021, 120.0);
-	vehicles.emplace_back("Infiniti", "QX70 AWD", 2015, 140.0);
-	vehicles.emplace_back("Hummer", "H3", 2007, 100.0);
+	vehicles.emplace_back(
+		"Chevrolet", "Silverado", 2021, 120.0, 12.0, 15.0);
+
+	vehicles.emplace_back(
+		"Infiniti", "QX70 AWD", 2015, 140.0, 16.0, 18.0);
+
+	vehicles.emplace_back(
+		"Hummer", "H3", 2007, 100.0, 8.0, 12.0);
 }
 
 // Display all available vehicles

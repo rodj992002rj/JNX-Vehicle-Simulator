@@ -26,20 +26,18 @@ void DrivingSession::UpdateDistance(double previousSpeed,
 // Accelerate the vehicle
 void DrivingSession::Accelerate()
 {
-	double previousSpeed = vehicle.GetCurrentSpeed();
+    double previousSpeed = vehicle.GetCurrentSpeed();
 
-	vehicle.Accelerate(10.0);
+    vehicle.Accelerate(vehicle.GetAccelerationRate());
 
-	UpdateDistance(previousSpeed, 5.0);
+    UpdateDistance(previousSpeed, 5.0);
 }
 
 // Apply the brakes
 void DrivingSession::Brake()
 {
 	double previousSpeed = vehicle.GetCurrentSpeed();
-
-	vehicle.Brake(15.0);
-
+	vehicle.Brake(vehicle.GetBrakingRate());
 	UpdateDistance(previousSpeed, 5.0);
 }
 
