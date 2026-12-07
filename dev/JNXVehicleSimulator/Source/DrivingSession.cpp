@@ -60,6 +60,13 @@ void DrivingSession::DisplayDashboard() const
 	std::cout << "================================\n";
 
 	std::cout << "Vehicle: " << vehicle.GetName() << "\n";
+    std::cout << "Acceleration: "
+        << vehicle.GetAccelerationRate()
+        << " MPH per action\n";
+
+    std::cout << "Braking: "
+        << vehicle.GetBrakingRate()
+        << " MPH per action\n";
 
 	std::cout << std::fixed << std::setprecision(1);
 	std::cout << "Speed: "
@@ -85,11 +92,11 @@ void DrivingSession::Start()
     {
         DisplayDashboard();
 
-        std::cout << "\n1. Accelerate\n";
-        std::cout << "2. Brake\n";
-        std::cout << "3. Coast\n";
+        std::cout << "\n1. Accelerate (+Speed)\n";
+        std::cout << "2. Brake (-Speed)\n";
+        std::cout << "3. Coast (slow down)\n";
         std::cout << "4. View Vehicle Information\n";
-        std::cout << "0. End Driving Session\n";
+        std::cout << "0. End Driving Session -Return to Main Menu\n";
 
         if (!InputValidator::GetInteger(
             "\nEnter your driving choice (0-4): ",
