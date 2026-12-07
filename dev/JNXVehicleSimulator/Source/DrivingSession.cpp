@@ -1,4 +1,5 @@
 #include "../Headers/DrivingSession.h"
+#include "../Headers/InputValidator.h"
 #include <iostream>
 #include <iomanip>
 
@@ -80,53 +81,52 @@ void DrivingSession::DisplayDashboard() const
 // Start the interactive driving session
 void DrivingSession::Start()
 {
-	std::string choice;
+    int choice;
 
-	while (true)
-	{
-		DisplayDashboard();
+    while (true)
+    {
+        DisplayDashboard();
 
-		std::cout << "\n1. Accelerate\n";
-		std::cout << "2. Brake\n";
-		std::cout << "3. Coast\n";
-		std::cout << "4. View Vehicle Information\n";
-		std::cout << "0. End Driving Session\n";
+        std::cout << "\n1. Accelerate\n";
+        std::cout << "2. Brake\n";
+        std::cout << "3. Coast\n";
+        std::cout << "4. View Vehicle Information\n";
+        std::cout << "0. End Driving Session\n";
 
-		std::cout << "\nEnter your choice: ";
+        if (!InputValidator::GetInteger(
+            "\nEnter your driving choice (0-4): ",
+            0, 4, choice))
+        {
+            break;
+        }
 
-		if (!std::getline(std::cin, choice))
-		{
-			break;
-		}
+        if (choice == 0)
+        {
+            break;
+        }
 
-		if (choice == "1")
-		{
-			Accelerate();
-		}
-		else if (choice == "2")
-		{
-			Brake();
-		}
-		else if (choice == "3")
-		{
-			Coast();
-		}
-		else if (choice == "4")
-		{
-			vehicle.DisplayInfo();
-		}
-		else if (choice == "0")
-		{
-			break;
-		}
-		else
-		{
-			std::cout << "\nInvalid selection. Try again.\n";
-		}
-	}
+        switch (choice)
+        {
+        case 1:
+            Accelerate();
+            break;
 
-	std::cout << "\n--- SESSION SUMMARY ---\n";
-	DisplayDashboard();
+        case 2:
+            Brake();
+            break;
 
-	std::cout << "\nDriving session ended.\n";
+        case 3:
+            Coast();
+            break;
+
+        case 4:
+            vehicle.DisplayInfo();
+            break;
+        }
+    }
+
+    std::cout << "\n--- SESSION SUMMARY ---\n";
+    DisplayDashboard();
+
+    std::cout << "\nDriving session ended.\n";
 }

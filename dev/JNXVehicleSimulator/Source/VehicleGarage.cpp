@@ -1,15 +1,12 @@
 #include "../Headers/VehicleGarage.h"
+#include "../Headers/InputValidator.h"
 #include <iostream>
-#include <sstream>
-#include <cmath>
 
 // Constructor - Add preset vehicles
 VehicleGarage::VehicleGarage()
 {
 	vehicles.emplace_back("Chevrolet", "Silverado", 2021, 120.0);
-
 	vehicles.emplace_back("Infiniti", "QX70 AWD", 2015, 140.0);
-
 	vehicles.emplace_back("Hummer", "H3", 2007, 100.0);
 }
 
@@ -30,53 +27,56 @@ void VehicleGarage::AddCustomVehicle()
 {
 	std::string make;
 	std::string model;
-	std::string input;
 	int year;
 	double maxSpeed;
 
 	std::cout << "\n--- ADD CUSTOM VEHICLE ---\n";
 
-	std::cout << "Enter vehicle make: ";
-	if (!std::getline(std::cin, make))
-		return;
-
-	std::cout << "Enter vehicle model: ";
-	if (!std::getline(std::cin, model))
-		return;
-
-	if (make.find_first_not_of(" \t") == std::string::npos ||
-		model.find_first_not_of(" \t") == std::string::npos)
+	while (true)
 	{
-		std::cout << "Make and model cannot be empty.\n";
+		std::cout << "Enter vehicle make: ";
+
+		if (!std::getline(std::cin, make))
+		{
+			return;
+		}
+
+		if (make.find_first_not_of(" \t") != std::string::npos)
+		{
+			break;
+		}
+
+		std::cout << "Vehicle make cannot be empty.\n";
+	}
+
+	while (true)
+	{
+		std::cout << "Enter vehicle model: ";
+
+		if (!std::getline(std::cin, model))
+		{
+			return;
+		}
+
+		if (model.find_first_not_of(" \t") != std::string::npos)
+		{
+			break;
+		}
+
+		std::cout << "Vehicle model cannot be empty.\n";
+	}
+
+	if (!InputValidator::GetInteger(
+		"Enter vehicle year (1886-2100): ",
+		1886, 2100, year))
+	{
 		return;
 	}
 
-	std::cout << "Enter vehicle year: ";
-	if (!std::getline(std::cin, input))
-		return;
-
-	std::istringstream yearInput(input);
-
-	if (!(yearInput >> year) ||
-		!(yearInput >> std::ws).eof() ||
-		year < 1886 || year > 2100)
+	if (!InputValidator::GetDouble(
+		"Enter maximum speed (1-500 MPH): ",
+		1.0, 500.0, maxSpeed))
 	{
-		std::cout << "Invalid vehicle year.\n";
-		return;
-	}
-
-	std::cout << "Enter maximum speed (MPH): ";
-	if (!std::getline(std::cin, input))
-		return;
-
-	std::istringstream speedInput(input);
-
-	if (!(speedInput >> maxSpeed) ||
-		!(speedInput >> std::ws).eof() ||
-		!std::isfinite(maxSpeed) ||
-		maxSpeed <= 0 || maxSpeed > 500)
-	{
-		std::cout << "Invalid maximum speed.\n";
 		return;
 	}
 
@@ -92,32 +92,22 @@ Vehicle* VehicleGarage::SelectVehicle()
 	DisplayVehicles();
 
 	std::cout << "0. Cancel selection\n";
-	std::cout << "\nSelect a vehicle: ";
 
-	std::string input;
 	int choice;
 
-	if (!std::getline(std::cin, input))
-		return nullptr;
-
-	std::istringstream choiceInput(input);
-
-	if (!(choiceInput >> choice) ||
-		!(choiceInput >> std::ws).eof())
+	if (!InputValidator::GetInteger(
+		"\nSelect a vehicle (0-" +
+		std::to_string(vehicles.size()) + "): ",
+		0,
+		static_cast<int>(vehicles.size()),
+		choice))
 	{
-		std::cout << "Invalid input.\n";
 		return nullptr;
 	}
 
 	if (choice == 0)
 	{
-		return nullptr;
-	}
-
-	if (choice < 1 ||
-		static_cast<size_t>(choice) > vehicles.size())
-	{
-		std::cout << "Invalid vehicle selection.\n";
+		std::cout << "\nVehicle selection canceled.\n";
 		return nullptr;
 	}
 
@@ -125,5 +115,4 @@ Vehicle* VehicleGarage::SelectVehicle()
 		<< vehicles[choice - 1].GetName() << "\n";
 
 	return &vehicles[choice - 1];
-
 }

@@ -1,4 +1,5 @@
 #include "../Headers/Simulator.h"
+#include "../Headers/InputValidator.h"
 #include <iostream>
 
 // Display the main menu
@@ -28,7 +29,7 @@ void Simulator::DisplayMainMenu() const
 	std::cout << "4. View Selected Vehicle Information\n";
 	std::cout << "5. Start Driving Simulation\n";
 	std::cout << "0. Exit Program\n";
-	std::cout << "\nEnter your choice: ";
+	
 }
 
 // Select a vehicle
@@ -84,44 +85,44 @@ void Simulator::StartDriving()
 // Run the main program loop
 void Simulator::Run()
 {
-	std::string choice;
+	int choice;
 
 	while (true)
 	{
 		DisplayMainMenu();
 
-		if (!std::getline(std::cin, choice))
+		if (!InputValidator::GetInteger(
+			"\nEnter your choice (0-5): ", 0, 5, choice))
 		{
 			break;
 		}
 
-		if (choice == "1")
+		switch (choice)
 		{
+		case 1:
 			garage.DisplayVehicles();
-		}
-		else if (choice == "2")
-		{
-			SelectVehicle();
-		}
-		else if (choice == "3")
-		{
-			AddCustomVehicle();
-		}
-		else if (choice == "4")
-		{
-			ViewVehicleInfo();
-		}
-		else if (choice == "5")
-		{
-			StartDriving();
-		}
-		else if (choice == "0")
-		{
 			break;
-		}
-		else
-		{
-			std::cout << "\nInvalid selection. Try again.\n";
+
+		case 2:
+			SelectVehicle();
+			break;
+
+		case 3:
+			AddCustomVehicle();
+			break;
+
+		case 4:
+			ViewVehicleInfo();
+			break;
+
+		case 5:
+			StartDriving();
+			break;
+
+		case 0:
+			std::cout << "\nThank you for using JNX Vehicle Simulator!\n";
+			std::cout << "Experience the Next Level.\n";
+			return;
 		}
 	}
 
