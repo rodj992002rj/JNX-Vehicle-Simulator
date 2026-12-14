@@ -13,14 +13,18 @@ DrivingSession::DrivingSession(Vehicle& selectedVehicle)
 
 // Calculate distance traveled
 void DrivingSession::UpdateDistance(double previousSpeed,
-	double seconds)
+    double seconds)
 {
-	double averageSpeed =
-		(previousSpeed + vehicle.GetCurrentSpeed()) / 2.0;
+    double averageSpeed =
+        (previousSpeed + vehicle.GetCurrentSpeed()) / 2.0;
 
-	distanceTraveled += averageSpeed * (seconds / 3600.0);
+    double milesTraveled = averageSpeed * (seconds / 3600.0);
 
-	elapsedTime += seconds;
+    distanceTraveled += milesTraveled;
+
+    vehicle.ConsumeFuel(milesTraveled);
+
+    elapsedTime += seconds;
 }
 
 // Accelerate the vehicle
@@ -78,6 +82,15 @@ void DrivingSession::DisplayDashboard() const
 	std::cout << std::setprecision(4);
 	std::cout << "Distance: "
 		<< distanceTraveled << " miles\n";
+
+    // Display fuel information
+    std::cout << "Fuel: "
+        << vehicle.GetCurrentFuel() << " / "
+        << vehicle.GetFuelCapacity() << " gallons\n";
+
+    std::cout << std::setprecision(1);
+    std::cout << "Fuel Economy: "
+        << vehicle.GetFuelEconomy() << " MPG\n";
 
 	std::cout << "================================\n";
 	std::cout << std::defaultfloat << std::setprecision(6);
