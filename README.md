@@ -143,3 +143,26 @@ Going into Week 3, I plan to expand vehicle specifications,
 improve simulation accuracy, and continue strengthening
 my understanding of C++ programming and debugging.
 
+## Week 3 Stand-Up – Milestone 3
+
+### Overview
+
+This week, I focused on improving my JNX Vehicle Simulator, expanding the driving mechanics, and improving the organization of my C++ code.
+
+### Improvements
+
+I implemented vehicle-specific acceleration and braking rates, added a fuel consumption system, and updated the driving dashboard to display remaining fuel and fuel economy. I also improved input validation using reusable functions and processed-character tracking.
+
+### Challenges
+
+One of my biggest challenges was implementing fuel consumption without affecting my existing driving mechanics. I worked through this by breaking the task into smaller steps and testing my program after making changes.
+
+I also received helpful feedback from my classmates about organizing vehicle physics, creating reusable input validation functions, and adding more realistic driving features in the future.
+
+### Accomplishments
+
+This week, I gained a better understanding of constructors, getters, classes, and how different parts of my program work together. I also successfully tested invalid menu inputs and the new fuel consumption system.
+
+### Next Steps
+
+My goal for Week 4 is to continue improving the driving physics, test additional edge cases, review fuel consumption accuracy, and improve the overall quality of my simulator. I want to make this project something I can eventually include in my professional portfolio.
