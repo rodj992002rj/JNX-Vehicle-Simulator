@@ -166,3 +166,60 @@ This week, I gained a better understanding of constructors, getters, classes, an
 ### Next Steps
 
 My goal for Week 4 is to continue improving the driving physics, test additional edge cases, review fuel consumption accuracy, and improve the overall quality of my simulator. I want to make this project something I can eventually include in my professional portfolio.
+
+## Week 4 - Final Project Stand-Up
+
+### Overview
+
+This week, I focused on finishing my JNX Vehicle
+Simulator, improving my code structure, fixing issues,
+and testing my program. I wanted to make sure everything
+worked properly before submitting my final project.
+
+### Project Wrap-Up
+
+I improved how my program handles vehicle selection
+by using index-based access instead of storing a
+persistent pointer. I also fixed an issue with the
+vehicle maintaining speed after running out of fuel.
+
+I tested acceleration, braking, coasting, fuel
+consumption, invalid inputs, and vehicle speed limits.
+
+### Challenges
+
+One of my biggest challenges was understanding how
+pointers and vectors work together. I overcame this
+by reviewing my code, breaking the problem down into
+smaller steps, and testing my program after making
+changes.
+
+### Biggest Takeaway
+
+My biggest takeaway from this course was learning
+how important it is to plan, organize, test, and
+manage a project.
+
+I also gained a better understanding of C++ classes,
+objects, pointers, references, debugging, and GitHub.
+I feel more confident in my programming skills than
+I did at the beginning of the course.
+
+### Future Development
+
+If I continue developing my vehicle simulator, I
+would like to add engine RPM, transmission behavior,
+save and load functionality, and more realistic
+vehicle physics.
+
+Since I am studying Simulation Engineering, I would
+eventually like to turn this into a more advanced
+simulation that I can include in my professional
+portfolio.
+
+## Final Milestone Documentation
+
+- [Milestone 4 Documentation](docs/Milestone4.md)
+- [Final Compilation](images/final-run.png)
+- [Final Features](images/final-features.png)
+
