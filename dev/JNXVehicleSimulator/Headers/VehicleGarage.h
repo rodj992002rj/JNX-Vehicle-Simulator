@@ -5,15 +5,19 @@
 class VehicleGarage
 {
 private:
-	std::vector<Vehicle> vehicles;
+    std::vector<Vehicle> vehicles;
 
 public:
-	// Constructor
-	VehicleGarage();
+    // Constructor
+    VehicleGarage();
 
-	// Garage functions
-	void DisplayVehicles() const;
-	void AddCustomVehicle();
-	Vehicle* SelectVehicle();
+    // Garage functions
+    void DisplayVehicles() const;
+    void AddCustomVehicle();
+    int SelectVehicle();
 
+    // Safe vehicle access
+    Vehicle* GetVehicle(int index);
+    const Vehicle* GetVehicle(int index) const;
 };
+

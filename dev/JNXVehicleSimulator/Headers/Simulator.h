@@ -6,7 +6,7 @@ class Simulator
 {
 private:
     VehicleGarage garage;
-    Vehicle* selectedVehicle = nullptr;
+    int selectedVehicleIndex = -1;
 
     void DisplayMainMenu() const;
     void SelectVehicle();

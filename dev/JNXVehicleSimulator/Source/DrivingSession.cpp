@@ -3,6 +3,12 @@
 #include <iostream>
 #include <iomanip>
 
+namespace
+{
+    constexpr double ACTION_DURATION = 5.0;
+    constexpr double COAST_DECELERATION = 2.0;
+}
+
 // Constructor
 DrivingSession::DrivingSession(Vehicle& selectedVehicle)
 	: vehicle(selectedVehicle),
@@ -30,30 +36,38 @@ void DrivingSession::UpdateDistance(double previousSpeed,
 // Accelerate the vehicle
 void DrivingSession::Accelerate()
 {
+    if (!vehicle.HasFuel())
+    {
+        std::cout << "\nOut of fuel! Vehicle is coasting.\n";
+        Coast();
+        return;
+    }
+
     double previousSpeed = vehicle.GetCurrentSpeed();
 
     vehicle.Accelerate(vehicle.GetAccelerationRate());
 
-    UpdateDistance(previousSpeed, 5.0);
+    UpdateDistance(previousSpeed, ACTION_DURATION);
 }
 
 // Apply the brakes
 void DrivingSession::Brake()
 {
-	double previousSpeed = vehicle.GetCurrentSpeed();
-	vehicle.Brake(vehicle.GetBrakingRate());
-	UpdateDistance(previousSpeed, 5.0);
+    double previousSpeed = vehicle.GetCurrentSpeed();
+
+    vehicle.Brake(vehicle.GetBrakingRate());
+
+    UpdateDistance(previousSpeed, ACTION_DURATION);
 }
 
 // Allow the vehicle to coast
 void DrivingSession::Coast()
 {
-	double previousSpeed = vehicle.GetCurrentSpeed();
+    double previousSpeed = vehicle.GetCurrentSpeed();
 
-	vehicle.Brake(2.0);
+    vehicle.Brake(COAST_DECELERATION);
 
-	UpdateDistance(previousSpeed, 5.0);
-
+    UpdateDistance(previousSpeed, ACTION_DURATION);
 }
 
 // Display the driving dashboard

@@ -92,7 +92,7 @@ void VehicleGarage::AddCustomVehicle()
 }
 
 // Select a vehicle from the garage
-Vehicle* VehicleGarage::SelectVehicle()
+int VehicleGarage::SelectVehicle()
 {
 	DisplayVehicles();
 
@@ -107,17 +107,41 @@ Vehicle* VehicleGarage::SelectVehicle()
 		static_cast<int>(vehicles.size()),
 		choice))
 	{
-		return nullptr;
+		return -1;
 	}
 
 	if (choice == 0)
 	{
 		std::cout << "\nVehicle selection canceled.\n";
-		return nullptr;
+		return -1;
 	}
 
 	std::cout << "\nVehicle selected: "
 		<< vehicles[choice - 1].GetName() << "\n";
 
-	return &vehicles[choice - 1];
+	return choice - 1;
+}
+
+// Safely access a vehicle by index
+Vehicle* VehicleGarage::GetVehicle(int index)
+{
+	if (index < 0 ||
+		static_cast<std::size_t>(index) >= vehicles.size())
+	{
+		return nullptr;
+	}
+
+	return &vehicles[index];
+}
+
+// Read-only vehicle access
+const Vehicle* VehicleGarage::GetVehicle(int index) const
+{
+	if (index < 0 ||
+		static_cast<std::size_t>(index) >= vehicles.size())
+	{
+		return nullptr;
+	}
+
+	return &vehicles[index];
 }
